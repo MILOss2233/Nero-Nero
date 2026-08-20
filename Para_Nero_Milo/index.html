@@ -1,0 +1,1206 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Para Nero ☁️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Patrick+Hand&display=swap');
+
+:root{
+  --sky:#8edcff;
+  --sky2:#dff7ff;
+  --blue:#1676b5;
+  --dark:#174f79;
+  --white:#fff;
+  --pink:#ffd6e3;
+  --pink2:#ffb7ce;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:"Baloo 2",sans-serif;
+  color:var(--dark);
+  overflow-x:hidden;
+
+  background:
+    radial-gradient(circle at 10% 20%,#ffffff 0 35px,transparent 36px),
+    radial-gradient(circle at 90% 15%,#ffffff 0 45px,transparent 46px),
+    radial-gradient(circle at 30% 90%,#ffffffaa 0 30px,transparent 31px),
+    linear-gradient(#75cef7,#dff8ff);
+}
+
+/* NUBES DEL FONDO */
+
+body:before,
+body:after{
+  content:"☁";
+  position:fixed;
+  color:#fff;
+  opacity:.7;
+  font-size:100px;
+  pointer-events:none;
+  z-index:-1;
+}
+
+body:before{
+  top:5%;
+  left:-20px;
+}
+
+body:after{
+  right:-20px;
+  bottom:5%;
+}
+
+/* APP */
+
+.app{
+  width:min(1000px,95vw);
+  min-height:95vh;
+  margin:2.5vh auto;
+
+  background:
+    linear-gradient(#8bd7fae8,#e4fafff2);
+
+  border:5px solid #fff;
+  border-radius:35px;
+
+  box-shadow:
+    0 20px 60px #2378a455,
+    inset 0 0 40px #ffffff88;
+
+  position:relative;
+  overflow:hidden;
+}
+
+/* DECORACIÓN */
+
+.cloud{
+  position:absolute;
+  background:#fff;
+  border-radius:50%;
+  opacity:.8;
+  filter:drop-shadow(0 5px 0 #74bde0);
+}
+
+.c1{
+  width:190px;
+  height:70px;
+  top:20px;
+  left:-50px;
+}
+
+.c2{
+  width:170px;
+  height:60px;
+  right:-45px;
+  top:100px;
+}
+
+.c3{
+  width:230px;
+  height:70px;
+  bottom:-25px;
+  left:25%;
+}
+
+/* PANTALLAS */
+
+.screen{
+  display:none;
+  min-height:90vh;
+  padding:45px 30px 90px;
+  text-align:center;
+  position:relative;
+
+  animation:entrada .5s ease;
+}
+
+.screen.active{
+  display:block;
+}
+
+@keyframes entrada{
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+
+  to{
+    opacity:1;
+    transform:none;
+  }
+}
+
+/* TITULOS */
+
+h1{
+  font-size:clamp(2.5rem,7vw,5rem);
+  line-height:.9;
+  margin:25px auto 15px;
+
+  color:#0874b5;
+
+  text-shadow:
+    3px 3px 0 white,
+    6px 6px 0 #55aeda;
+
+  font-weight:800;
+}
+
+h2{
+  font-size:clamp(2rem,5vw,3.5rem);
+  margin:15px 0;
+
+  color:#126fa9;
+
+  text-shadow:2px 2px 0 white;
+}
+
+.sub{
+  font-size:1.3rem;
+  font-weight:800;
+  color:#197db7;
+}
+
+.hand{
+  font-family:"Patrick Hand",cursive;
+}
+
+/* IMÁGENES CINNAMOROLL */
+
+.cinna{
+  width:210px;
+  height:210px;
+
+  object-fit:contain;
+
+  margin:0 auto;
+
+  display:block;
+
+  filter:
+    drop-shadow(0 10px 8px #247eaa33);
+
+  animation:flotar 3s ease-in-out infinite;
+}
+
+@keyframes flotar{
+  0%,100%{
+    transform:translateY(0) rotate(-1deg);
+  }
+
+  50%{
+    transform:translateY(-12px) rotate(1deg);
+  }
+}
+
+/* PANTALLA DE RECHAZO */
+
+.cinna-llorando{
+  width:260px;
+  max-width:80%;
+  object-fit:contain;
+
+  animation:
+    llorar 1.5s ease-in-out infinite;
+}
+
+@keyframes llorar{
+  0%,100%{
+    transform:translateX(0) rotate(0);
+  }
+
+  25%{
+    transform:translateX(-8px) rotate(-3deg);
+  }
+
+  75%{
+    transform:translateX(8px) rotate(3deg);
+  }
+}
+
+.llanto{
+  position:absolute;
+  font-size:28px;
+  color:#4bb9ed;
+  animation:lagrimas 1.4s infinite;
+}
+
+.l1{
+  left:38%;
+  top:45%;
+}
+
+.l2{
+  right:38%;
+  top:45%;
+}
+
+@keyframes lagrimas{
+  from{
+    opacity:0;
+    transform:translateY(-5px);
+  }
+
+  40%{
+    opacity:1;
+  }
+
+  to{
+    opacity:0;
+    transform:translateY(35px);
+  }
+}
+
+/* BOTONES */
+
+.buttons{
+  display:flex;
+  gap:15px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin:28px auto;
+}
+
+.btn{
+  border:3px solid #1777b4;
+  background:#e8f8ff;
+  color:#145d8e;
+
+  border-radius:999px;
+
+  padding:12px 25px;
+
+  font:800 1.05rem "Baloo 2";
+
+  cursor:pointer;
+
+  box-shadow:0 5px 0 #53a9d6;
+
+  transition:.15s;
+}
+
+.btn:hover{
+  transform:translateY(-3px);
+}
+
+.btn:active{
+  transform:translateY(3px);
+  box-shadow:0 2px 0 #53a9d6;
+}
+
+.btn.primary{
+  background:#58bdf0;
+  color:#fff;
+}
+
+.btn.pink{
+  background:#ffbcd1;
+  border-color:#db7195;
+  color:#fff;
+  box-shadow:0 5px 0 #c96888;
+}
+
+/* NOTA */
+
+.note{
+  max-width:720px;
+  margin:25px auto;
+
+  background:#ffffffdf;
+
+  border:3px dashed #69afd5;
+
+  border-radius:25px;
+
+  padding:25px;
+
+  font-family:"Patrick Hand",cursive;
+
+  font-size:1.45rem;
+
+  line-height:1.35;
+
+  box-shadow:0 8px 20px #2378a422;
+}
+
+/* REGALOS */
+
+.cardgrid{
+  display:grid;
+
+  grid-template-columns:
+    repeat(auto-fit,minmax(200px,1fr));
+
+  gap:18px;
+
+  max-width:850px;
+
+  margin:30px auto;
+}
+
+.card{
+  background:#effaffdd;
+
+  border:3px solid #6dbce5;
+
+  border-radius:25px;
+
+  padding:18px;
+
+  min-height:190px;
+
+  box-shadow:0 8px 0 #4fa9d5;
+
+  cursor:pointer;
+
+  transition:.25s;
+}
+
+.card:hover{
+  transform:
+    translateY(-7px)
+    rotate(-1deg);
+}
+
+.card img{
+  width:120px;
+  height:120px;
+
+  object-fit:contain;
+}
+
+.card p{
+  margin:5px 0 0;
+
+  font-weight:800;
+
+  font-size:1.15rem;
+}
+
+/* DETALLE DEL REGALO */
+
+.poem-layout{
+  display:grid;
+
+  grid-template-columns:
+    1fr 280px 1fr;
+
+  gap:20px;
+
+  align-items:center;
+
+  max-width:950px;
+
+  margin:30px auto;
+}
+
+.poem{
+  background:#ffffffdf;
+
+  border:3px solid #8ac9e8;
+
+  border-radius:25px;
+
+  padding:25px;
+
+  font-family:"Patrick Hand",cursive;
+
+  font-size:1.45rem;
+
+  line-height:1.4;
+
+  box-shadow:0 8px 18px #2378a433;
+}
+
+.poem-center img{
+  width:260px;
+  max-width:100%;
+
+  object-fit:contain;
+
+  animation:flotar 3s ease-in-out infinite;
+}
+
+.regalo-titulo{
+  font-size:1.7rem;
+  color:#0874b5;
+}
+
+/* CANCIÓN */
+
+.song{
+  max-width:760px;
+  margin:30px auto;
+
+  background:#ffffffdf;
+
+  border:3px solid #66b6df;
+
+  border-radius:25px;
+
+  padding:25px;
+}
+
+.fake-song{
+  height:200px;
+
+  display:grid;
+  place-items:center;
+
+  border-radius:20px;
+
+  background:
+    radial-gradient(circle,#fff 0 5%,transparent 6%),
+    linear-gradient(135deg,#a9e6ff,#e8faff);
+
+  font-size:4rem;
+}
+
+/* FINAL */
+
+.final{
+  font-size:1.6rem;
+}
+
+/* PROGRESO */
+
+.progress{
+  position:absolute;
+
+  left:25px;
+  right:25px;
+  bottom:22px;
+
+  height:8px;
+
+  background:#ffffff88;
+
+  border-radius:99px;
+}
+
+.bar{
+  height:100%;
+
+  width:20%;
+
+  background:#1777b4;
+
+  border-radius:99px;
+
+  transition:.3s;
+}
+
+/* NAVEGACIÓN */
+
+.nav{
+  position:absolute;
+
+  left:22px;
+  bottom:12px;
+
+  display:flex;
+  gap:8px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:700px){
+
+  .app{
+    width:96vw;
+    margin:2vh auto;
+  }
+
+  .screen{
+    padding:
+      40px
+      15px
+      80px;
+  }
+
+  .poem-layout{
+    grid-template-columns:1fr;
+  }
+
+  .poem-center{
+    order:-1;
+  }
+
+  .poem{
+    font-size:1.3rem;
+  }
+
+  .cardgrid{
+    grid-template-columns:1fr 1fr;
+  }
+
+}
+
+@media(max-width:450px){
+
+  .cardgrid{
+    grid-template-columns:1fr;
+  }
+
+  .cinna{
+    width:170px;
+    height:170px;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<div class="cloud c1"></div>
+<div class="cloud c2"></div>
+<div class="cloud c3"></div>
+
+
+<!-- =====================================================
+     PANTALLA 1
+===================================================== -->
+
+<section class="screen active">
+
+<img
+class="cinna"
+src="imagenes/cinna-inicio.png"
+alt="Cinnamoroll"
+>
+
+<h1>PARA NERO</h1>
+
+<div class="sub">
+Hice una cosita para ti...
+</div>
+
+<div class="note">
+
+No es nada complicado.
+
+Solo quería dejarte un pequeño detalle
+hecho con cariño, porque sé que hay
+un perrito bien bonito que te encanta.
+
+</div>
+
+<div class="buttons">
+
+<button
+class="btn"
+onclick="rechazo()"
+>
+No me interesa :<
+</button>
+
+<button
+class="btn primary"
+onclick="go(2)"
+>
+Sí, quiero verlo :>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     PANTALLA DE RECHAZO
+===================================================== -->
+
+<section class="screen">
+
+<h2>
+Oye...
+</h2>
+
+<div style="position:relative">
+
+<img
+class="cinna-llorando"
+src="imagenes/cinna-llorando.png"
+alt="Cinnamoroll triste"
+>
+
+<div class="llanto l1">💧</div>
+<div class="llanto l2">💧</div>
+
+</div>
+
+<div class="note">
+
+<strong>
+¿Le das otra oportunidad?
+</strong>
+
+<br><br>
+
+Cinnamoroll preparó todo esto
+con mucha ilusión...
+
+</div>
+
+<div class="buttons">
+
+<button
+class="btn pink"
+onclick="go(2)"
+>
+Sí :>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     PANTALLA 2 — REGALOS
+===================================================== -->
+
+<section class="screen">
+
+<img
+class="cinna"
+src="imagenes/cinna-regalos.png"
+alt="Cinnamoroll"
+>
+
+<h2>
+PEQUEÑOS DETALLES PARA NERO
+</h2>
+
+<div class="sub">
+Abre cada regalito
+</div>
+
+<div class="cardgrid">
+
+<div
+class="card"
+onclick="abrirRegalo(0)"
+>
+
+<img
+src="imagenes/371406300543891430.jpg"
+alt="Cinnamoroll"
+>
+</div>
+
+
+<div
+class="card"
+onclick="abrirRegalo(1)"
+>
+
+<img
+src="imagenes/371406300543891430.jpg"
+alt="Cinnamoroll"
+>
+
+</div>
+
+
+<div
+class="card"
+onclick="abrirRegalo(2)"
+>
+
+<img
+src="imagenes/371406300543891430.jpg"
+alt="Cinnamoroll"
+>
+
+
+</div>
+
+
+<div
+class="card"
+onclick="abrirRegalo(3)"
+>
+
+<img
+src="imagenes/371406300543891430.jpg"
+alt="Cinnamoroll"
+>
+
+</div>
+
+</div>
+
+<div class="buttons">
+
+<button
+class="btn primary"
+onclick="go(4)"
+>
+Continuar ➜
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     PANTALLAS DINÁMICAS DE LOS REGALOS
+===================================================== -->
+
+<section
+class="screen"
+id="regalo"
+>
+
+<h2 id="regaloTitulo">
+Un pequeño detalle
+</h2>
+
+<div class="poem-layout">
+
+<div
+class="poem"
+id="poemaIzquierda"
+>
+</div>
+
+
+<div class="poem-center">
+
+<img
+src="imagenes/Cinnamoroll.jpg"
+alt="Cinnamoroll"
+>
+
+</div>
+
+
+<div
+class="poem"
+id="poemaDerecha"
+>
+</div>
+
+</div>
+
+<div class="buttons">
+
+<button
+class="btn"
+onclick="go(2)"
+>
+← Volver a los regalos
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     CANCIÓN
+===================================================== -->
+
+<section class="screen"> 
+ 
+<img 
+class="cinna" 
+src="imagenes/descarga.jpg" 
+alt="Cinnamoroll" 
+> 
+ 
+<h2> 
+TE DEDICO ESTA CANCIÓN
+</h2> 
+ 
+<div class="song"> 
+ 
+<iframe
+    style="border-radius:12px"
+    src="https://open.spotify.com/embed/track/79EkGysjP2dL5GdpeQjRxT?utm_source=generator"
+    width="100%"
+    height="352"
+    frameBorder="0"
+    allowfullscreen=""
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+    loading="lazy">
+</iframe>
+
+<div class="note"> 
+ 
+Espero que escuches la cancion mientras lees esto
+
+<br>Mira que se me hizo raro el dia que te conoci fue bien wtf, quien es esta tipa
+pero despues de ver tu live me diste pena y yo como un humilde ciudadano te quise ayudar,
+me dio algo de risa y ternura que me siguieras creeme que pense que no lo harias,
+pero desde que soy tu moderador y tambien desde que te conoci me senti bien feliz, no se
+si fue el cambio de aires que trajo ayudarte o hablar contigo pero la verdad Gracias,
+Gracias por aparecer en mi tiktok, Gracias por hacerme tu mod y este detalle pues lo hice 
+con mucho cariño para tu.<br>
+
+Espero que te guste Nero Nero 
+ 
+</div> 
+ 
+</div> 
+ 
+<div class="buttons"> 
+ 
+<button 
+class="btn primary" 
+onclick="go(5)"
+> 
+Continuar ➜ 
+</button> 
+ 
+</div> 
+ 
+</section>
+
+
+<!-- =====================================================
+     FINAL
+===================================================== -->
+
+<section class="screen">
+
+<img
+class="cinna"
+src="imagenes/cinnamonroll _3.jpg"
+alt="Cinnamoroll"
+>
+
+<h2>
+UN ÚLTIMO DETALLITO...
+</h2>
+
+<div class="note final">
+
+Nero,
+
+no sé si esperabas encontrar
+algo así, pero quería hacerte
+sonreír aunque fuera un ratito.
+
+<br><br>
+
+Espero que te haya gustado
+este pequeño rincón de cinamonroll.
+
+<br><br>
+
+<strong>
+— Milo
+</strong>
+
+</div>
+
+<div class="buttons">
+
+<button
+class="btn primary"
+onclick="pop('Gracias por existir nero nero')"
+>
+Abrir el último mensajito
+</button>
+
+</div>
+
+</section>
+
+
+<!-- PROGRESO -->
+
+<div class="progress">
+
+<div
+class="bar"
+id="bar"
+></div>
+
+</div>
+
+
+<!-- ATRÁS -->
+
+<div class="nav">
+
+<button
+class="btn"
+id="back"
+onclick="volver()"
+style="display:none"
+>
+←
+</button>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   DATOS
+===================================================== */
+
+let cur = 0;
+
+const screens =
+[
+  ...document.querySelectorAll(".screen")
+];
+
+const bar =
+document.getElementById("bar");
+
+const back =
+document.getElementById("back");
+
+
+/* =====================================================
+   POEMAS
+===================================================== */
+
+const regalos = [
+
+{
+titulo:"Unos poemitas para ti",
+
+izquierda:`
+A veces un día entero puede sentirse completamente gris,
+`,
+
+derecha:`
+hasta que una sonrisa sincera aparece y consigue cambiarlo todo sin decir una palabra.
+`
+},
+
+{
+titulo:"Algo lindo para tu",
+
+izquierda:`
+Hay cosas pequeñas
+que consiguen cambiar
+un día entero.
+`,
+
+derecha:`
+Espero que este pequeño
+detalle sea una de esas
+cosas que te hagan sonreir.
+`
+},
+
+{
+titulo:"Un detallito(que me ayudo a programar)",
+
+izquierda:`
+No siempre necesitamos
+una fecha importante
+para hacer algo bonito de hecho esto lo hice por un reel,
+`,
+
+derecha:`
+A veces un pequeño gesto
+es suficiente para decir
+“pensé en ti” un poquito namas
+
+`
+},
+
+{
+titulo:"Se lo mucho que amas cinamonroll",
+
+izquierda:`
+Moka-chan ga oshiete kureta ironna mitame ni
+`,
+
+derecha:`
+nareru apuri nan datte, dore dore`
+}
+
+];
+
+
+/* =====================================================
+   CAMBIAR PÁGINA
+===================================================== */
+
+function go(n){
+
+  if(n < 0 || n >= screens.length){
+    return;
+  }
+
+  screens[cur].classList.remove("active");
+
+  cur = n;
+
+  screens[cur].classList.add("active");
+
+  actualizar();
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+
+}
+
+
+/* =====================================================
+   ACTUALIZAR PROGRESO
+===================================================== */
+
+function actualizar(){
+
+  /*
+     El regalo dinámico está en la posición 3,
+     por eso lo contamos visualmente como parte
+     del recorrido.
+  */
+
+  let porcentaje =
+    ((cur + 1) / screens.length) * 100;
+
+  bar.style.width =
+    porcentaje + "%";
+
+  back.style.display =
+    cur > 0 ? "inline-block" : "none";
+
+}
+
+
+/* =====================================================
+   ABRIR REGALO
+===================================================== */
+
+function abrirRegalo(numero){
+
+  const regalo =
+    regalos[numero];
+
+  document.getElementById(
+    "regaloTitulo"
+  ).textContent =
+    regalo.titulo;
+
+  document.getElementById(
+    "poemaIzquierda"
+  ).innerHTML =
+    regalo.izquierda;
+
+  document.getElementById(
+    "poemaDerecha"
+  ).innerHTML =
+    regalo.derecha;
+
+  go(3);
+
+}
+
+
+/* =====================================================
+   BOTÓN NO ME INTERESA
+===================================================== */
+
+function rechazo(){
+
+  go(1);
+
+}
+
+
+/* =====================================================
+   BOTÓN ATRÁS
+===================================================== */
+
+function volver(){
+
+  if(cur === 3){
+
+    go(2);
+
+  }else{
+
+    go(cur - 1);
+
+  }
+
+}
+
+
+/* =====================================================
+   MENSAJE FINAL
+===================================================== */
+
+function pop(msg){
+
+  const mensaje =
+  document.createElement("div");
+
+  mensaje.textContent = msg;
+
+  mensaje.style.position = "fixed";
+  mensaje.style.left = "50%";
+  mensaje.style.bottom = "30px";
+  mensaje.style.transform = "translateX(-50%)";
+
+  mensaje.style.background = "#fff";
+
+  mensaje.style.border =
+    "3px solid #58bdf0";
+
+  mensaje.style.borderRadius =
+    "20px";
+
+  mensaje.style.padding =
+    "15px 25px";
+
+  mensaje.style.fontWeight =
+    "800";
+
+  mensaje.style.zIndex =
+    "999";
+
+  mensaje.style.boxShadow =
+    "0 10px 30px #2378a455";
+
+  document.body.appendChild(mensaje);
+
+  setTimeout(function(){
+
+    mensaje.remove();
+
+  },3500);
+
+}
+
+
+/* INICIAR */
+
+actualizar();
+
+</script>
+
+</body>
+</html>
+```
